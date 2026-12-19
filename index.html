@@ -4,38 +4,62 @@
 <head>
 
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>CLEO Beverages | Purity Reigns</title>
 
     <meta
         name="description"
-        content="CLEO Beverages - Premium Packaged Drinking Water. Pure, safe and reliable drinking water for retail, businesses, institutions and events."
+        content="CLEO Beverages - Premium Packaged Drinking Water from Darbhanga, Bihar. RO + UV + Ozone treated, mineral enriched and hygienically bottled in 200 ml, 500 ml and 1 litre packs for retail, businesses, institutions and events."
     >
 
-    <link
-        rel="stylesheet"
-        href="CSS/style.css"
-    >
+    <meta name="theme-color" content="#071B63">
+    <link rel="canonical" href="https://cleobeverages.com/">
 
-    <link
-        rel="icon"
-        href="assets/icons/favicon.svg"
-    >
+    <!-- Social sharing (WhatsApp, LinkedIn, Facebook, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CLEO Beverages">
+    <meta property="og:title" content="CLEO Beverages | Every Drop Begins With Trust">
+    <meta property="og:description" content="Premium packaged drinking water. RO + UV + Ozone treated, mineral enriched, hygienically bottled in Darbhanga, Bihar.">
+    <meta property="og:url" content="https://cleobeverages.com/">
+    <meta property="og:image" content="https://cleobeverages.com/assets/social/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://cleobeverages.com/assets/social/og-cover.jpg">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <link rel="stylesheet" href="CSS/style.css?v=3">
+    <link rel="icon" href="assets/icons/favicon.svg">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
+
+    <!-- Business details for Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "CLEO Beverages",
+        "slogan": "Purity Reigns",
+        "url": "https://cleobeverages.com/",
+        "logo": "https://cleobeverages.com/assets/icons/logo-color.png",
+        "image": "https://cleobeverages.com/assets/social/og-cover.jpg",
+        "email": "cleobeverages@gmail.com",
+        "telephone": "+91-79030-83791",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Ashok Paper Mill Road",
+            "addressLocality": "Darbhanga",
+            "addressRegion": "Bihar",
+            "postalCode": "847101",
+            "addressCountry": "IN"
+        }
+    }
+    </script>
 
 </head>
 
@@ -44,54 +68,69 @@
 
 
 <!-- =====================================================
+     ICON SET (used with <svg><use href="#i-..."/></svg>)
+===================================================== -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <linearGradient id="g-water" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#43B9FF"/>
+            <stop offset="1" stop-color="#1677E8"/>
+        </linearGradient>
+    </defs>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7C9 7 6 10.4 6 14a6 6 0 0 0 12 0c0-3.6-3-7-6-11.3z"/><path d="M9.5 15a2.6 2.6 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9L7 22l5-3 5 3-1.5-8.1"/><path d="M9.8 9l1.5 1.5 3-3"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.2 15h9.6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.4 0 4 1.5 4.6 4"/></symbol>
+    <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M8 7h4M8 11h4M8 15h4"/><path d="M2 21h20"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M18 3c-2.2 1.4-3.5 4-3.5 7.5H18V21"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v6M9 11h6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 12.8l1.1 2.1 2.3.4-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.4z"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.1A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.8c0 3 2.6 5.8 6 6.3l1-1.6-1.9-1-1 .8a4.6 4.6 0 0 1-2.3-2.3l.8-1-1-1.9z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-bubbles" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><circle cx="16.5" cy="7.5" r="3"/><circle cx="18" cy="17" r="2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M3 4h18l-1 6H4z"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"/><path d="M2 12c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"/><path d="M2 17c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21V11l6 3v-3l6 3V8l8-4v17z"/><path d="M6 17h2M11 17h2M16 17h2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+
+
+<!-- =====================================================
      NAVBAR
 ===================================================== -->
 
 <header class="navbar">
 
-    <a
-        href="#home"
-        class="logo"
-        aria-label="CLEO Beverages Home"
-    >
-
-        <img
-            src="assets/icons/logo-color.png"
-            alt="CLEO Beverages"
-            width="640"
-            height="445"
-        >
-
+    <a href="#home" class="logo" aria-label="CLEO Beverages Home">
+        <img src="assets/icons/logo-color.png" alt="CLEO Beverages" width="640" height="445">
     </a>
 
-
-    <button
-        class="menu-toggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-    >
-
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
-
     </button>
 
-
     <nav class="navbar-nav">
-
         <a href="#about">About</a>
-
-        <a href="#products">Products</a>
-
-        <a href="#process">Sizes</a>
-
+        <a href="#sizes">Sizes</a>
+        <a href="#purification">Process</a>
         <a href="#b2b">B2B</a>
-
         <a href="#facility">Facility</a>
-
-        <a href="#contact">Contact</a>
-
+        <a href="#contact" class="nav-cta">Contact</a>
     </nav>
 
 </header>
@@ -105,108 +144,107 @@
      HERO
 ===================================================== -->
 
-<section
-    id="home"
-    class="hero"
->
+<section id="home" class="hero">
 
+    <!-- rising bubbles (decorative) -->
+    <div class="bubbles" aria-hidden="true">
+        <span style="--s:14px; --x:4%;  --d:13s; --w:0s"></span>
+        <span style="--s:8px;  --x:12%; --d:10s; --w:3s"></span>
+        <span style="--s:22px; --x:22%; --d:16s; --w:6s"></span>
+        <span style="--s:10px; --x:34%; --d:12s; --w:1s"></span>
+        <span style="--s:6px;  --x:43%; --d:9s;  --w:5s"></span>
+        <span style="--s:18px; --x:52%; --d:15s; --w:2s"></span>
+        <span style="--s:9px;  --x:61%; --d:11s; --w:7s"></span>
+        <span style="--s:26px; --x:70%; --d:18s; --w:4s"></span>
+        <span style="--s:12px; --x:79%; --d:12s; --w:8s"></span>
+        <span style="--s:7px;  --x:87%; --d:10s; --w:2s"></span>
+        <span style="--s:16px; --x:94%; --d:14s; --w:6s"></span>
+    </div>
 
     <div class="hero-content">
 
-
         <span class="hero-tag">
-
+            <span class="tag-dot"></span>
             PREMIUM PACKAGED DRINKING WATER
-
         </span>
 
-
         <h1>
-
             Every Drop<br>
             Begins With<br>
-            Trust
-
+            <span class="text-water">Trust</span>
         </h1>
 
-
-        <h2>
-
-            Har Boond Mein Vishwas
-
-        </h2>
-
+        <h2>Har Boond Mein Vishwas</h2>
 
         <p>
-
             RO + UV + Ozone treated packaged drinking water
             crafted for purity, safety and consistent quality.
-
         </p>
 
-
         <div class="hero-features">
-
-            <span>
-                ✓ RO + UV + Ozone
-            </span>
-
-            <span>
-                ✓ Mineral Enriched
-            </span>
-
-            <span>
-                ✓ Hygienic Bottling
-            </span>
-
+            <span><svg class="ic"><use href="#i-filter"/></svg> RO + UV + Ozone</span>
+            <span><svg class="ic"><use href="#i-sparkle"/></svg> Mineral Enriched</span>
+            <span><svg class="ic"><use href="#i-shield"/></svg> Hygienic Bottling</span>
         </div>
-
-
-        <div class="brand-line">
-
-            PURITY REIGNS
-
-        </div>
-
 
         <div class="hero-buttons">
-
-            <a
-                href="#contact"
-                class="btn-primary"
-            >
+            <a href="#contact" class="btn-primary">
                 Become Distributor
+                <svg class="ic"><use href="#i-arrow"/></svg>
             </a>
-
-
-            <a
-                href="#products"
-                class="btn-secondary"
-            >
-                Explore Products
-            </a>
-
+            <a href="#sizes" class="btn-secondary">Explore Products</a>
         </div>
 
+        <div class="brand-line">PURITY REIGNS</div>
 
     </div>
-
-
 
     <div class="hero-image">
-
-        <img
-            src="assets/bottles/bottle-1l.jpg"
-            alt="CLEO packaged drinking water bottle"
-            width="1024"
-            height="1536"
-            fetchpriority="high"
-        >
-
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="bottle-float">
+            <img
+                src="assets/bottles/bottle-1l.jpg"
+                alt="CLEO packaged drinking water bottle"
+                width="1024"
+                height="1536"
+                fetchpriority="high"
+            >
+        </div>
+        <div class="float-chip chip-top" aria-hidden="true">
+            <svg class="ic"><use href="#i-drop"/></svg>
+            <div><strong>Multi-stage</strong><span>RO · UV · Ozone</span></div>
+        </div>
+        <div class="float-chip chip-bottom" aria-hidden="true">
+            <svg class="ic"><use href="#i-badge"/></svg>
+            <div><strong>Batch tested</strong><span>Quality focused</span></div>
+        </div>
     </div>
 
-
 </section>
+
+
+
+<!-- =====================================================
+     TRUST STRIP
+===================================================== -->
+
+<div class="trust-strip">
+    <div class="trust-track">
+        <span><svg class="ic"><use href="#i-filter"/></svg> Reverse Osmosis</span>
+        <span><svg class="ic"><use href="#i-sun"/></svg> UV Treated</span>
+        <span><svg class="ic"><use href="#i-bubbles"/></svg> Ozonated</span>
+        <span><svg class="ic"><use href="#i-sparkle"/></svg> Mineral Enriched</span>
+        <span><svg class="ic"><use href="#i-shield"/></svg> Hygienic Bottling</span>
+        <span><svg class="ic"><use href="#i-badge"/></svg> Batch Tested</span>
+        <!-- duplicate set for seamless scrolling -->
+        <span aria-hidden="true"><svg class="ic"><use href="#i-filter"/></svg> Reverse Osmosis</span>
+        <span aria-hidden="true"><svg class="ic"><use href="#i-sun"/></svg> UV Treated</span>
+        <span aria-hidden="true"><svg class="ic"><use href="#i-bubbles"/></svg> Ozonated</span>
+        <span aria-hidden="true"><svg class="ic"><use href="#i-sparkle"/></svg> Mineral Enriched</span>
+        <span aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg> Hygienic Bottling</span>
+        <span aria-hidden="true"><svg class="ic"><use href="#i-badge"/></svg> Batch Tested</span>
+    </div>
+</div>
 
 
 
@@ -214,123 +252,57 @@
      ABOUT
 ===================================================== -->
 
-<section
-    id="about"
-    class="about"
->
-
+<section id="about" class="about">
 
     <div class="section-header">
-
-        <span>
-            ABOUT CLEO
-        </span>
-
-        <h2>
-            Every Drop Begins With Trust
-        </h2>
-
+        <span>ABOUT CLEO</span>
+        <h2>Every Drop Begins With Trust</h2>
         <p class="section-description">
-
-            At CLEO Beverages, we combine controlled
-            purification processes with hygienic bottling
-            practices to deliver dependable packaged
+            At CLEO Beverages, we combine controlled purification processes
+            with hygienic bottling practices to deliver dependable packaged
             drinking water.
-
         </p>
-
     </div>
-
-
 
     <div class="about-content">
-
         <p>
-
-            Our focus is simple — provide clean,
-            refreshing and consistently processed
-            packaged drinking water for everyday
-            consumers, businesses, institutions and events.
-
+            Our focus is simple — provide clean, refreshing and consistently
+            processed packaged drinking water for everyday consumers,
+            businesses, institutions and events.
         </p>
-
     </div>
-
-
 
     <div class="stats">
 
-
         <div class="stat-card">
-
-            <span class="stat-number">
-                01
-            </span>
-
-            <h3>
-                RO + UV + Ozone
-            </h3>
-
-            <p>
-                Multi-stage water treatment.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-filter"/></svg></div>
+            <span class="stat-number">01</span>
+            <h3>RO + UV + Ozone</h3>
+            <p>Multi-stage water treatment.</p>
         </div>
 
-
         <div class="stat-card">
-
-            <span class="stat-number">
-                02
-            </span>
-
-            <h3>
-                Mineral Enriched
-            </h3>
-
-            <p>
-                Balanced for refreshing consumption.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-sparkle"/></svg></div>
+            <span class="stat-number">02</span>
+            <h3>Mineral Enriched</h3>
+            <p>Balanced for refreshing consumption.</p>
         </div>
 
-
         <div class="stat-card">
-
-            <span class="stat-number">
-                03
-            </span>
-
-            <h3>
-                Safe & Hygienic
-            </h3>
-
-            <p>
-                Controlled bottling practices.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-shield"/></svg></div>
+            <span class="stat-number">03</span>
+            <h3>Safe &amp; Hygienic</h3>
+            <p>Controlled bottling practices.</p>
         </div>
 
-
         <div class="stat-card">
-
-            <span class="stat-number">
-                04
-            </span>
-
-            <h3>
-                Quality Focused
-            </h3>
-
-            <p>
-                Consistent production standards.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-badge"/></svg></div>
+            <span class="stat-number">04</span>
+            <h3>Quality Focused</h3>
+            <p>Consistent production standards.</p>
         </div>
-
 
     </div>
-
 
 </section>
 
@@ -340,232 +312,174 @@
      PRODUCTS
 ===================================================== -->
 
-<section
-    id="products"
-    class="products"
->
-
+<section id="products" class="products">
 
     <div class="section-header">
-
-        <span>
-            CLEO PACKAGED DRINKING WATER
-        </span>
-
-        <h2>
-            Designed For Every Occasion
-        </h2>
-
+        <span>CLEO PACKAGED DRINKING WATER</span>
+        <h2>Designed For Every Occasion</h2>
         <p class="section-description">
-
-            CLEO packaged drinking water is available
-            in multiple pack sizes to serve retail,
-            hospitality, events, businesses and
-            institutional requirements.
-
+            CLEO packaged drinking water is available in multiple pack sizes
+            to serve retail, hospitality, events, businesses and institutional
+            requirements.
         </p>
-
     </div>
-
-
 
     <div class="product-intro">
 
-
         <div class="product-intro-content">
-
-            <span class="small-label">
-                PURE WATER. PURE TRUST.
-            </span>
-
-            <h3>
-                Simple hydration.
-                Reliable quality.
-            </h3>
-
+            <span class="small-label">PURE WATER. PURE TRUST.</span>
+            <h3>Simple hydration.<br>Reliable quality.</h3>
             <p>
-
-                From everyday retail consumption to
-                large gatherings and business requirements,
-                CLEO offers a convenient size for every need.
-
+                From everyday retail consumption to large gatherings and
+                business requirements, CLEO offers a convenient size for
+                every need.
             </p>
-
-
-            <a
-                href="#process"
-                class="btn-primary"
-            >
+            <a href="#sizes" class="btn-primary">
                 View Pack Sizes
+                <svg class="ic"><use href="#i-arrow"/></svg>
             </a>
-
+            <svg class="intro-art" viewBox="0 0 200 200" aria-hidden="true">
+                <path d="M100 18C78 52 52 80 52 112a48 48 0 0 0 96 0c0-32-26-60-48-94z" fill="url(#g-water)" opacity=".12"/>
+                <path d="M100 48C86 70 70 88 70 110a30 30 0 0 0 60 0c0-22-16-40-30-62z" fill="url(#g-water)" opacity=".18"/>
+            </svg>
         </div>
-
 
         <div class="product-points">
-
             <div>
-                <strong>Retail</strong>
-                <span>Daily hydration</span>
+                <div class="icon-tile sm"><svg><use href="#i-store"/></svg></div>
+                <div><strong>Retail</strong><span>Daily hydration</span></div>
             </div>
-
             <div>
-                <strong>Hospitality</strong>
-                <span>Hotels & restaurants</span>
+                <div class="icon-tile sm"><svg><use href="#i-hotel"/></svg></div>
+                <div><strong>Hospitality</strong><span>Hotels &amp; restaurants</span></div>
             </div>
-
             <div>
-                <strong>Events</strong>
-                <span>Functions & gatherings</span>
+                <div class="icon-tile sm"><svg><use href="#i-calendar"/></svg></div>
+                <div><strong>Events</strong><span>Functions &amp; gatherings</span></div>
             </div>
-
         </div>
 
-
     </div>
-
 
 </section>
 
 
 
 <!-- =====================================================
-     PRODUCT SIZES
+     PACK SIZES
 ===================================================== -->
 
-<section
-    id="process"
-    class="process"
->
-
+<section id="sizes" class="process">
 
     <div class="section-header">
-
-        <span>
-            OUR PACK SIZES
-        </span>
-
-        <h2>
-            Purity In Every Size
-        </h2>
-
+        <span>OUR PACK SIZES</span>
+        <h2>Purity In Every Size</h2>
         <p class="section-description">
-
-            Choose the CLEO pack size that fits
-            your occasion, business or everyday
-            hydration requirement.
-
+            Choose the CLEO pack size that fits your occasion, business or
+            everyday hydration requirement.
         </p>
-
     </div>
-
-
 
     <div class="size-grid">
 
-
-        <!-- 200 ML -->
-
         <article class="size-card">
-
-            <span class="size-label">
-                COMPACT
-            </span>
-
-            <div class="size-volume">
-
-                200
-
-                <small>
-                    ML
-                </small>
-
-            </div>
-
-            <h3>
-                Events & Gatherings
-            </h3>
-
+            <svg class="size-drop" viewBox="0 0 24 24" style="--z:.62" aria-hidden="true"><use href="#i-drop"/></svg>
+            <span class="size-label">COMPACT</span>
+            <div class="size-volume">200 <small>ML</small></div>
+            <h3>Events &amp; Gatherings</h3>
             <p>
-
-                Convenient individual serving size
-                for weddings, functions, conferences,
-                parties and large gatherings.
-
+                Convenient individual serving size for weddings, functions,
+                conferences, parties and large gatherings.
             </p>
-
         </article>
-
-
-
-        <!-- 500 ML -->
 
         <article class="size-card featured-size">
-
-            <span class="size-label">
-                EVERYDAY
-            </span>
-
-            <div class="size-volume">
-
-                500
-
-                <small>
-                    ML
-                </small>
-
-            </div>
-
-            <h3>
-                Retail & Daily Use
-            </h3>
-
+            <span class="popular">MOST POPULAR</span>
+            <svg class="size-drop" viewBox="0 0 24 24" style="--z:.8" aria-hidden="true"><use href="#i-drop"/></svg>
+            <span class="size-label">EVERYDAY</span>
+            <div class="size-volume">500 <small>ML</small></div>
+            <h3>Retail &amp; Daily Use</h3>
             <p>
-
-                A convenient everyday size for retail,
-                travel, restaurants, offices and
-                general consumption.
-
+                A convenient everyday size for retail, travel, restaurants,
+                offices and general consumption.
             </p>
-
         </article>
-
-
-
-        <!-- 1 LITRE -->
 
         <article class="size-card">
-
-            <span class="size-label">
-                FAMILY
-            </span>
-
-            <div class="size-volume">
-
-                1
-
-                <small>
-                    LITRE
-                </small>
-
-            </div>
-
-            <h3>
-                Home & Business
-            </h3>
-
+            <svg class="size-drop" viewBox="0 0 24 24" style="--z:1" aria-hidden="true"><use href="#i-drop"/></svg>
+            <span class="size-label">FAMILY</span>
+            <div class="size-volume">1 <small>LITRE</small></div>
+            <h3>Home &amp; Business</h3>
             <p>
-
-                Larger serving size suitable for homes,
-                offices, businesses and personal use.
-
+                Larger serving size suitable for homes, offices, businesses
+                and personal use.
             </p>
-
         </article>
-
 
     </div>
 
+</section>
+
+
+
+<!-- =====================================================
+     PURIFICATION PROCESS
+===================================================== -->
+
+<section id="purification" class="purification">
+
+    <div class="section-header">
+        <span>HOW CLEO IS MADE</span>
+        <h2>From Source To Seal</h2>
+        <p class="section-description">
+            Every bottle of CLEO goes through a controlled, multi-stage
+            treatment process before it is hygienically sealed.
+        </p>
+    </div>
+
+    <div class="steps">
+
+        <svg class="steps-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 10 Q 83 0 166 10 T 333 10 T 500 10 T 666 10 T 833 10 T 1000 10"/>
+        </svg>
+
+        <div class="step">
+            <div class="step-icon"><svg><use href="#i-waves"/></svg><b>1</b></div>
+            <h3>Source Water</h3>
+            <p>Water enters the controlled treatment line.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-icon"><svg><use href="#i-filter"/></svg><b>2</b></div>
+            <h3>Reverse Osmosis</h3>
+            <p>RO purification removes dissolved impurities.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-icon"><svg><use href="#i-sparkle"/></svg><b>3</b></div>
+            <h3>Mineral Enrichment</h3>
+            <p>Balanced for a clean, refreshing taste.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-icon"><svg><use href="#i-sun"/></svg><b>4</b></div>
+            <h3>UV Treatment</h3>
+            <p>Ultraviolet light as an added safety stage.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-icon"><svg><use href="#i-bubbles"/></svg><b>5</b></div>
+            <h3>Ozonation</h3>
+            <p>Ozone treatment helps keep water fresh.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-icon"><svg><use href="#i-box"/></svg><b>6</b></div>
+            <h3>Hygienic Bottling</h3>
+            <p>Filled and sealed under controlled practices.</p>
+        </div>
+
+    </div>
 
 </section>
 
@@ -577,135 +491,56 @@
 
 <section class="why-cleo">
 
-
     <div class="section-header">
-
-        <span>
-            WHY CHOOSE CLEO
-        </span>
-
-        <h2>
-            Trusted Quality.<br>
-            Reliable Supply.
-        </h2>
-
+        <span>WHY CHOOSE CLEO</span>
+        <h2>Trusted Quality.<br>Reliable Supply.</h2>
     </div>
-
-
 
     <div class="why-grid">
 
-
         <div class="why-card">
-
-            <span class="card-number">
-                01
-            </span>
-
-            <h3>
-                Batch Tested Quality
-            </h3>
-
-            <p>
-                Quality-focused production and
-                controlled processing.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-flask"/></svg></div>
+            <span class="card-number">01</span>
+            <h3>Batch Tested Quality</h3>
+            <p>Quality-focused production and controlled processing.</p>
         </div>
 
-
         <div class="why-card">
-
-            <span class="card-number">
-                02
-            </span>
-
-            <h3>
-                Advanced Water Safety
-            </h3>
-
-            <p>
-                RO, UV and ozonation treatment
-                as part of the purification process.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-shield"/></svg></div>
+            <span class="card-number">02</span>
+            <h3>Advanced Water Safety</h3>
+            <p>RO, UV and ozonation treatment as part of the purification process.</p>
         </div>
 
-
         <div class="why-card">
-
-            <span class="card-number">
-                03
-            </span>
-
-            <h3>
-                Hygienic Bottling
-            </h3>
-
-            <p>
-                Focus on hygienic handling and
-                controlled bottling practices.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-box"/></svg></div>
+            <span class="card-number">03</span>
+            <h3>Hygienic Bottling</h3>
+            <p>Focus on hygienic handling and controlled bottling practices.</p>
         </div>
 
-
         <div class="why-card">
-
-            <span class="card-number">
-                04
-            </span>
-
-            <h3>
-                Consistent Purity
-            </h3>
-
-            <p>
-                Reliable packaged drinking water
-                for regular consumption.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-drop"/></svg></div>
+            <span class="card-number">04</span>
+            <h3>Consistent Purity</h3>
+            <p>Reliable packaged drinking water for regular consumption.</p>
         </div>
 
-
         <div class="why-card">
-
-            <span class="card-number">
-                05
-            </span>
-
-            <h3>
-                Reliable Supply
-            </h3>
-
-            <p>
-                Designed to support retail,
-                institutional and business requirements.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-truck"/></svg></div>
+            <span class="card-number">05</span>
+            <h3>Reliable Supply</h3>
+            <p>Designed to support retail, institutional and business requirements.</p>
         </div>
 
-
         <div class="why-card">
-
-            <span class="card-number">
-                06
-            </span>
-
-            <h3>
-                Long-Term Partnerships
-            </h3>
-
-            <p>
-                Supporting distributors and
-                business customers with dependable supply.
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-users"/></svg></div>
+            <span class="card-number">06</span>
+            <h3>Long-Term Partnerships</h3>
+            <p>Supporting distributors and business customers with dependable supply.</p>
         </div>
-
 
     </div>
-
 
 </section>
 
@@ -715,148 +550,62 @@
      B2B
 ===================================================== -->
 
-<section
-    id="b2b"
-    class="b2b"
->
+<section id="b2b" class="b2b">
 
+    <svg class="b2b-art" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="290" fill="none" stroke="rgba(67,185,255,.10)" stroke-width="2"/>
+        <circle cx="300" cy="300" r="210" fill="none" stroke="rgba(67,185,255,.08)" stroke-width="2"/>
+        <circle cx="300" cy="300" r="130" fill="none" stroke="rgba(67,185,255,.06)" stroke-width="2"/>
+    </svg>
 
     <div class="section-header">
-
-        <span>
-            B2B SOLUTIONS
-        </span>
-
-        <h2>
-            Reliable Supply.<br>
-            Premium Quality.
-        </h2>
-
+        <span>B2B SOLUTIONS</span>
+        <h2>Reliable Supply.<br>Premium Quality.</h2>
         <p class="section-description">
-
-            CLEO provides dependable packaged drinking
-            water solutions for businesses, institutions,
-            hospitality and events.
-
+            CLEO provides dependable packaged drinking water solutions for
+            businesses, institutions, hospitality and events.
         </p>
-
     </div>
-
-
 
     <div class="b2b-grid">
 
-
         <div class="b2b-card">
-
-            <span class="b2b-number">
-                01
-            </span>
-
-            <h3>
-                Hotels & Resorts
-            </h3>
-
-            <p>
-                Packaged drinking water for guests,
-                rooms and hospitality operations.
-            </p>
-
+            <div class="b2b-top"><svg class="b2b-icon"><use href="#i-hotel"/></svg><span class="b2b-number">01</span></div>
+            <h3>Hotels &amp; Resorts</h3>
+            <p>Packaged drinking water for guests, rooms and hospitality operations.</p>
         </div>
 
-
         <div class="b2b-card">
-
-            <span class="b2b-number">
-                02
-            </span>
-
-            <h3>
-                Restaurants & Cafés
-            </h3>
-
-            <p>
-                Convenient packaged water for
-                dining and takeaway requirements.
-            </p>
-
+            <div class="b2b-top"><svg class="b2b-icon"><use href="#i-utensils"/></svg><span class="b2b-number">02</span></div>
+            <h3>Restaurants &amp; Cafés</h3>
+            <p>Convenient packaged water for dining and takeaway requirements.</p>
         </div>
 
-
         <div class="b2b-card">
-
-            <span class="b2b-number">
-                03
-            </span>
-
-            <h3>
-                Corporate Offices
-            </h3>
-
-            <p>
-                Reliable drinking water for offices,
-                meetings and workplace facilities.
-            </p>
-
+            <div class="b2b-top"><svg class="b2b-icon"><use href="#i-briefcase"/></svg><span class="b2b-number">03</span></div>
+            <h3>Corporate Offices</h3>
+            <p>Reliable drinking water for offices, meetings and workplace facilities.</p>
         </div>
 
-
         <div class="b2b-card">
-
-            <span class="b2b-number">
-                04
-            </span>
-
-            <h3>
-                Hospitals
-            </h3>
-
-            <p>
-                Packaged drinking water for
-                institutional requirements.
-            </p>
-
+            <div class="b2b-top"><svg class="b2b-icon"><use href="#i-hospital"/></svg><span class="b2b-number">04</span></div>
+            <h3>Hospitals</h3>
+            <p>Packaged drinking water for institutional requirements.</p>
         </div>
 
-
         <div class="b2b-card">
-
-            <span class="b2b-number">
-                05
-            </span>
-
-            <h3>
-                Events & Functions
-            </h3>
-
-            <p>
-                Convenient water solutions for
-                weddings, functions and gatherings.
-            </p>
-
+            <div class="b2b-top"><svg class="b2b-icon"><use href="#i-calendar"/></svg><span class="b2b-number">05</span></div>
+            <h3>Events &amp; Functions</h3>
+            <p>Convenient water solutions for weddings, functions and gatherings.</p>
         </div>
 
-
         <div class="b2b-card">
-
-            <span class="b2b-number">
-                06
-            </span>
-
-            <h3>
-                Educational Institutions
-            </h3>
-
-            <p>
-                Reliable packaged drinking water
-                for schools, colleges and institutions.
-            </p>
-
+            <div class="b2b-top"><svg class="b2b-icon"><use href="#i-school"/></svg><span class="b2b-number">06</span></div>
+            <h3>Educational Institutions</h3>
+            <p>Reliable packaged drinking water for schools, colleges and institutions.</p>
         </div>
-
 
     </div>
-
 
 </section>
 
@@ -868,102 +617,87 @@
 
 <section class="private-label">
 
+    <div class="private-card">
 
-    <div class="section-header">
+        <div class="private-text">
+            <span class="small-label">CUSTOM LABEL SOLUTIONS</span>
+            <h2>Your Brand.<br>Our Bottles.</h2>
+            <p>
+                Customized packaging and private-label solutions for hotels,
+                hospitals, restaurants, offices, events and institutions.
+            </p>
+            <a href="#contact" class="btn-primary">
+                Discuss Your Requirement
+                <svg class="ic"><use href="#i-arrow"/></svg>
+            </a>
+        </div>
 
-        <span>
-            CUSTOM LABEL SOLUTIONS
-        </span>
-
-        <h2>
-            Your Brand.<br>
-            Our Bottles.
-        </h2>
-
-        <p class="section-description">
-
-            Customized packaging and private-label
-            solutions for hotels, hospitals, restaurants,
-            offices, events and institutions.
-
-        </p>
+        <div class="private-list">
+            <div><svg class="ic"><use href="#i-hotel"/></svg> Hotels &amp; Resorts</div>
+            <div><svg class="ic"><use href="#i-hospital"/></svg> Hospitals</div>
+            <div><svg class="ic"><use href="#i-utensils"/></svg> Restaurants</div>
+            <div><svg class="ic"><use href="#i-briefcase"/></svg> Offices</div>
+            <div><svg class="ic"><use href="#i-calendar"/></svg> Events</div>
+            <div><svg class="ic"><use href="#i-school"/></svg> Institutions</div>
+        </div>
 
     </div>
-
-
-    <a
-        href="#contact"
-        class="btn-primary"
-    >
-        Discuss Your Requirement
-    </a>
-
 
 </section>
 
 
 
 <!-- =====================================================
-     FACTORY
+     FACILITY
 ===================================================== -->
 
-<section
-    id="facility"
-    class="facility"
->
-
+<section id="facility" class="facility">
 
     <div class="section-header">
-
-        <span>
-            MANUFACTURING FACILITY
-        </span>
-
-        <h2>
-            Built For Purity
-        </h2>
-
+        <span>MANUFACTURING FACILITY</span>
+        <h2>Built For Purity</h2>
         <p class="section-description">
-
-            Our manufacturing facility combines
-            controlled processing, hygienic bottling
-            and quality-focused production practices.
-
+            Our manufacturing facility combines controlled processing,
+            hygienic bottling and quality-focused production practices.
         </p>
-
     </div>
 
-
-
     <!--
-        FACTORY IMAGE WILL BE ADDED HERE LATER.
+        FACTORY PHOTO: when you have one, save it as
+        assets/facility/factory.jpg and add this above the cards:
 
-        When your factory image is ready,
-        replace this entire div with:
-
-        <img
-            src="assets/facility/factory.jpg"
-            alt="CLEO Beverages Manufacturing Facility"
-            class="factory-image"
-        >
+        <img src="assets/facility/factory.jpg"
+             alt="CLEO Beverages Manufacturing Facility"
+             class="factory-image">
     -->
 
-    <div class="factory-placeholder">
+    <div class="facility-grid">
 
-        <div>
+        <div class="facility-card">
+            <div class="icon-tile"><svg><use href="#i-factory"/></svg></div>
+            <h3>Controlled Processing</h3>
+            <p>A dedicated treatment and bottling line for packaged drinking water.</p>
+        </div>
 
-            <span>
-                FACTORY IMAGE
-            </span>
+        <div class="facility-card">
+            <div class="icon-tile"><svg><use href="#i-filter"/></svg></div>
+            <h3>Multi-Stage Treatment</h3>
+            <p>RO, UV and ozonation as part of every production run.</p>
+        </div>
 
-            <p>
-                Manufacturing facility photograph coming soon
-            </p>
+        <div class="facility-card">
+            <div class="icon-tile"><svg><use href="#i-flask"/></svg></div>
+            <h3>Batch Testing</h3>
+            <p>Quality checks to keep every batch consistent.</p>
+        </div>
 
+        <div class="facility-card">
+            <div class="icon-tile"><svg><use href="#i-pin"/></svg></div>
+            <h3>Darbhanga, Bihar</h3>
+            <p>Our plant is located on Ashok Paper Mill Road, Darbhanga - 847101.</p>
         </div>
 
     </div>
-
 
 </section>
 
@@ -975,34 +709,33 @@
 
 <section class="dealership">
 
-
-    <div class="dealership-content">
-
-        <span class="dealership-label">
-            PARTNER WITH CLEO
-        </span>
-
-        <h2>
-            Become A CLEO Distributor
-        </h2>
-
-        <p>
-
-            Join our growing distribution network
-            and bring trusted packaged drinking water
-            to your market.
-
-        </p>
-
-        <a
-            href="#contact"
-            class="btn-white"
-        >
-            Apply For Dealership
-        </a>
-
+    <div class="bubbles light" aria-hidden="true">
+        <span style="--s:12px; --x:8%;  --d:12s; --w:0s"></span>
+        <span style="--s:20px; --x:20%; --d:15s; --w:4s"></span>
+        <span style="--s:8px;  --x:35%; --d:10s; --w:2s"></span>
+        <span style="--s:16px; --x:65%; --d:14s; --w:6s"></span>
+        <span style="--s:10px; --x:80%; --d:11s; --w:1s"></span>
+        <span style="--s:24px; --x:92%; --d:17s; --w:3s"></span>
     </div>
 
+    <div class="dealership-content">
+        <span class="dealership-label">PARTNER WITH CLEO</span>
+        <h2>Become A CLEO Distributor</h2>
+        <p>
+            Join our growing distribution network and bring trusted packaged
+            drinking water to your market.
+        </p>
+        <div class="dealership-buttons">
+            <a href="https://wa.me/917903083791?text=Hi%20CLEO%2C%20I%20am%20interested%20in%20a%20distributorship." class="btn-white" target="_blank" rel="noopener">
+                <svg class="ic"><use href="#i-chat"/></svg>
+                Apply on WhatsApp
+            </a>
+            <a href="tel:+917903083791" class="btn-outline-white">
+                <svg class="ic"><use href="#i-phone"/></svg>
+                Call +91 79030 83791
+            </a>
+        </div>
+    </div>
 
 </section>
 
@@ -1012,114 +745,48 @@
      CONTACT
 ===================================================== -->
 
-<section
-    id="contact"
-    class="contact"
->
-
+<section id="contact" class="contact">
 
     <div class="section-header">
-
-        <span>
-            CONTACT US
-        </span>
-
-        <h2>
-            Let's Connect
-        </h2>
-
+        <span>CONTACT US</span>
+        <h2>Let's Connect</h2>
         <p class="section-description">
-
-            Whether you are looking for regular supply,
-            distribution or customized water solutions,
-            we'd be happy to connect.
-
+            Whether you are looking for regular supply, distribution or
+            customized water solutions, we'd be happy to connect.
         </p>
-
     </div>
-
-
 
     <div class="contact-grid">
 
-
         <div class="contact-card">
-
-            <span class="contact-label">
-                MOBILE
-            </span>
-
-            <h3>
-                +91 79030 83791
-            </h3>
-
-            <a href="tel:+917903083791">
-                Call Us →
-            </a>
-
+            <div class="icon-tile"><svg><use href="#i-phone"/></svg></div>
+            <span class="contact-label">MOBILE</span>
+            <h3>+91 79030 83791</h3>
+            <a href="tel:+917903083791">Call Us →</a>
         </div>
 
-
         <div class="contact-card">
-
-            <span class="contact-label">
-                EMAIL
-            </span>
-
-            <h3>
-                cleobeverages@gmail.com
-            </h3>
-
-            <a href="mailto:cleobeverages@gmail.com">
-                Send Email →
-            </a>
-
+            <div class="icon-tile"><svg><use href="#i-chat"/></svg></div>
+            <span class="contact-label">WHATSAPP</span>
+            <h3>Chat with our team</h3>
+            <a href="https://wa.me/917903083791" target="_blank" rel="noopener">Open WhatsApp →</a>
         </div>
 
-
         <div class="contact-card">
-
-            <span class="contact-label">
-                WEBSITE
-            </span>
-
-            <h3>
-                cleobeverages.com
-            </h3>
-
-            <a
-                href="https://cleobeverages.com"
-                target="_blank"
-                rel="noopener"
-            >
-                Visit Website →
-            </a>
-
+            <div class="icon-tile"><svg><use href="#i-mail"/></svg></div>
+            <span class="contact-label">EMAIL</span>
+            <h3>cleobeverages@gmail.com</h3>
+            <a href="mailto:cleobeverages@gmail.com">Send Email →</a>
         </div>
 
-
         <div class="contact-card">
-
-            <span class="contact-label">
-                ADDRESS
-            </span>
-
-            <h3>
-                Darbhanga, Bihar
-            </h3>
-
-            <p>
-
-                Ashok Paper Mill Road,<br>
-                Darbhanga, Bihar - 847101
-
-            </p>
-
+            <div class="icon-tile"><svg><use href="#i-pin"/></svg></div>
+            <span class="contact-label">ADDRESS</span>
+            <h3>Darbhanga, Bihar</h3>
+            <p>Ashok Paper Mill Road,<br>Darbhanga, Bihar - 847101</p>
         </div>
-
 
     </div>
-
 
 </section>
 
@@ -1134,157 +801,83 @@
 
 <footer class="footer">
 
-
-    <!-- Water wave divider -->
-
-    <svg
-        class="footer-wave"
-        viewBox="0 0 1440 90"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-    >
-        <path
-            class="wave-sky"
-            d="M0,-10 L1440,-10 L1440,70 L0,70 Z"
-        />
-        <path
-            class="wave-back"
-            d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,45 L1440,80 L0,80 Z"
-        />
-        <path
-            class="wave-front"
-            d="M0,60 C260,20 520,90 760,60 C1000,30 1220,80 1440,55 L1440,100 L0,100 Z"
-        />
+    <svg class="footer-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wave-sky" d="M0,-10 L1440,-10 L1440,70 L0,70 Z"/>
+        <path class="wave-back" d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,45 L1440,80 L0,80 Z"/>
+        <path class="wave-front" d="M0,60 C260,20 520,90 760,60 C1000,30 1220,80 1440,55 L1440,100 L0,100 Z"/>
     </svg>
-
 
     <div class="footer-inner">
 
-
         <div class="footer-grid">
 
-
-            <!-- BRAND -->
-
             <div class="footer-brand">
-
-                <img
-                    src="assets/icons/logo-white.png"
-                    alt="CLEO Beverages"
-                    class="footer-logo"
-                    width="640"
-                    height="445"
-                    loading="lazy"
-                >
-
+                <img src="assets/icons/logo-white.png" alt="CLEO Beverages" class="footer-logo" width="640" height="445" loading="lazy">
                 <p>
-                    RO + UV + Ozone treated packaged drinking
-                    water, hygienically bottled in Darbhanga, Bihar.
+                    RO + UV + Ozone treated packaged drinking water,
+                    hygienically bottled in Darbhanga, Bihar.
                 </p>
-
-                <span class="footer-hindi">
-                    Har Boond Mein Vishwas
-                </span>
-
+                <span class="footer-hindi">Har Boond Mein Vishwas</span>
             </div>
 
-
-            <!-- QUICK LINKS -->
-
             <div class="footer-col">
-
                 <h4>Company</h4>
-
                 <ul>
                     <li><a href="#about">About CLEO</a></li>
+                    <li><a href="#purification">Our Process</a></li>
                     <li><a href="#facility">Our Facility</a></li>
                     <li><a href="#b2b">B2B Solutions</a></li>
                     <li><a href="#contact">Become a Distributor</a></li>
                 </ul>
-
             </div>
 
-
-            <!-- PRODUCTS -->
-
             <div class="footer-col">
-
                 <h4>Pack Sizes</h4>
-
                 <ul>
-                    <li><a href="#process">200 ml · Events</a></li>
-                    <li><a href="#process">500 ml · Everyday</a></li>
-                    <li><a href="#process">1 Litre · Family</a></li>
+                    <li><a href="#sizes">200 ml · Events</a></li>
+                    <li><a href="#sizes">500 ml · Everyday</a></li>
+                    <li><a href="#sizes">1 Litre · Family</a></li>
                     <li><a href="#contact">Private Label</a></li>
                 </ul>
-
             </div>
-
-
-            <!-- CONTACT -->
 
             <div class="footer-col">
-
                 <h4>Get In Touch</h4>
-
                 <ul class="footer-contact">
-
-                    <li>
-                        <a href="tel:+917903083791">
-                            +91 79030 83791
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="mailto:cleobeverages@gmail.com">
-                            cleobeverages@gmail.com
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="https://wa.me/917903083791"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            Chat on WhatsApp
-                        </a>
-                    </li>
-
-                    <li class="footer-address">
-                        Ashok Paper Mill Road,<br>
-                        Darbhanga, Bihar - 847101
-                    </li>
-
+                    <li><a href="tel:+917903083791">+91 79030 83791</a></li>
+                    <li><a href="mailto:cleobeverages@gmail.com">cleobeverages@gmail.com</a></li>
+                    <li><a href="https://wa.me/917903083791" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+                    <li class="footer-address">Ashok Paper Mill Road,<br>Darbhanga, Bihar - 847101</li>
                 </ul>
-
             </div>
 
-
         </div>
-
 
         <div class="footer-bottom">
-
-            <p>
-                © <span id="year">2026</span> CLEO Beverages. All rights reserved.
-            </p>
-
-            <p class="footer-badge">
-                PURITY REIGNS
-            </p>
-
+            <p>© <span id="year">2026</span> CLEO Beverages. All rights reserved.</p>
+            <p class="footer-badge">PURITY REIGNS</p>
         </div>
 
-
     </div>
-
 
 </footer>
 
 
 
-<script src="js/main.js"></script>
+<!-- Floating WhatsApp button -->
+<a
+    class="wa-fab"
+    href="https://wa.me/917903083791?text=Hi%20CLEO%2C%20I%27d%20like%20to%20know%20more%20about%20your%20packaged%20drinking%20water."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with CLEO on WhatsApp"
+>
+    <svg class="ic"><use href="#i-chat"/></svg>
+    <span>Chat with us</span>
+</a>
+
+
+<script src="js/main.js?v=3"></script>
 
 </body>
 

@@ -4,351 +4,276 @@
 ===================================================== */
 
 
+// Lets CSS know scripts are running (used by scroll reveal,
+// so content is never hidden if JavaScript fails to load).
+document.documentElement.classList.add("js");
+
+
+const prefersReducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
 /* =====================================================
    NAVBAR SCROLL EFFECT
 ===================================================== */
 
-const navbar =
-    document.querySelector(".navbar");
+const navbar = document.querySelector(".navbar");
 
-
-window.addEventListener("scroll", () => {
+function updateNavbar() {
 
     if (!navbar) return;
 
+    const scrolled = window.scrollY > 40;
 
-    if (window.scrollY > 40) {
+    navbar.classList.toggle("scrolled", scrolled);
 
-        navbar.classList.add("scrolled");
+    navbar.style.boxShadow = scrolled
+        ? "0 10px 30px rgba(7,27,99,.08)"
+        : "none";
 
-        navbar.style.boxShadow =
-            "0 10px 30px rgba(7,27,99,.08)";
-
-    } else {
-
-        navbar.classList.remove("scrolled");
-
-        navbar.style.boxShadow =
-            "none";
-
-    }
-
-});
-
+}
 
 
 /* =====================================================
    MOBILE MENU
 ===================================================== */
 
-const menuToggle =
-    document.querySelector(".menu-toggle");
-
-const navbarNav =
-    document.querySelector(".navbar-nav");
-
+const menuToggle = document.querySelector(".menu-toggle");
+const navbarNav = document.querySelector(".navbar-nav");
 
 if (menuToggle && navbarNav) {
 
-
     menuToggle.addEventListener("click", () => {
 
-        const isOpen =
-            navbarNav.classList.toggle("open");
+        const isOpen = navbarNav.classList.toggle("open");
 
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            isOpen
-        );
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
     });
 
+    // Close the menu when a link is chosen
+    navbarNav.querySelectorAll("a").forEach(link => {
 
-    /*
-       Close mobile menu when
-       a navigation link is clicked.
-    */
+        link.addEventListener("click", () => {
 
-    navbarNav
-        .querySelectorAll("a")
-        .forEach(link => {
+            navbarNav.classList.remove("open");
 
-            link.addEventListener("click", () => {
-
-                navbarNav.classList.remove("open");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-            });
+            menuToggle.setAttribute("aria-expanded", "false");
 
         });
 
-}
-
-
-
-/* =====================================================
-   HERO BOTTLE FLOATING EFFECT
-===================================================== */
-
-const bottle =
-    document.querySelector(".hero-image img");
-
-
-if (bottle) {
-
-
-    let position = 0;
-
-
-    setInterval(() => {
-
-        position += 0.025;
-
-
-        /*
-           Very subtle movement.
-           Keeps the bottle premium rather
-           than making it look animated heavily.
-        */
-
-        bottle.style.transform =
-            `translateY(${Math.sin(position) * 7}px)`;
-
-
-    }, 40);
+    });
 
 }
-
 
 
 /* =====================================================
    SMOOTH ANCHOR SCROLL
 ===================================================== */
 
-document
-    .querySelectorAll('a[href^="#"]')
-    .forEach(anchor => {
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
+    anchor.addEventListener("click", function (event) {
 
-        anchor.addEventListener("click", function (event) {
+        const targetId = this.getAttribute("href");
 
-            const targetId =
-                this.getAttribute("href");
+        if (targetId.length < 2) return;
 
+        const target = document.querySelector(targetId);
 
-            const target =
-                document.querySelector(targetId);
+        if (!target) return;
 
+        event.preventDefault();
 
-            if (!target) return;
-
-
-            event.preventDefault();
-
-
-            target.scrollIntoView({
-
-                behavior: "smooth",
-
-                block: "start"
-
-            });
-
+        target.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start"
         });
 
     });
 
+});
 
 
 /* =====================================================
    ACTIVE NAVIGATION
 ===================================================== */
 
-const sections =
-    document.querySelectorAll("section[id]");
-
-const navLinks =
-    document.querySelectorAll(".navbar-nav a");
-
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".navbar-nav a");
 
 function updateActiveNavigation() {
 
-
     let currentSection = "";
-
 
     sections.forEach(section => {
 
+        const sectionTop = section.offsetTop - 180;
 
-        const sectionTop =
-            section.offsetTop - 180;
+        if (window.scrollY >= sectionTop) {
 
-
-        const sectionBottom =
-            sectionTop +
-            section.offsetHeight;
-
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionBottom
-        ) {
-
-            currentSection =
-                section.getAttribute("id");
+            currentSection = section.getAttribute("id");
 
         }
 
     });
-
 
     navLinks.forEach(link => {
 
-
-        link.classList.remove("active");
-
-
-        if (
-            link.getAttribute("href") ===
-            `#${currentSection}`
-        ) {
-
-            link.classList.add("active");
-
-        }
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${currentSection}`
+        );
 
     });
 
 }
 
 
-window.addEventListener(
-    "scroll",
-    updateActiveNavigation
-);
-
-
-window.addEventListener(
-    "load",
-    updateActiveNavigation
-);
-
-
-
 /* =====================================================
-   PRODUCT CARD TILT
-   Only for desktop
+   SCROLL LISTENER (throttled to one update per frame)
 ===================================================== */
 
-const sizeCards =
-    document.querySelectorAll(".size-card");
+let ticking = false;
 
+window.addEventListener("scroll", () => {
 
-sizeCards.forEach(card => {
+    if (ticking) return;
 
+    ticking = true;
 
-    card.addEventListener("mousemove", event => {
+    requestAnimationFrame(() => {
 
+        updateNavbar();
 
-        /*
-           Don't apply tilt on touch devices.
-        */
+        updateActiveNavigation();
 
-        if (window.innerWidth <= 768) return;
-
-
-        const rect =
-            card.getBoundingClientRect();
-
-
-        const x =
-            event.clientX - rect.left;
-
-
-        const y =
-            event.clientY - rect.top;
-
-
-        const rotateY =
-            ((x / rect.width) - 0.5) * 5;
-
-
-        const rotateX =
-            ((y / rect.height) - 0.5) * -5;
-
-
-        card.style.transform =
-            `
-            perspective(900px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            translateY(-6px)
-            `;
+        ticking = false;
 
     });
 
-
-    card.addEventListener("mouseleave", () => {
-
-        if (card.classList.contains("featured-size")) {
-
-            card.style.transform =
-                "translateY(-10px)";
-
-        } else {
-
-            card.style.transform =
-                "translateY(0)";
-
-        }
-
-    });
-
-});
-
-
-
-/* =====================================================
-   WHATSAPP
-===================================================== */
-
-function openWhatsApp() {
-
-    window.open(
-        "https://wa.me/917903083791",
-        "_blank"
-    );
-
-}
-
-
-
-/* =====================================================
-   PAGE LOADED
-===================================================== */
-
-const yearEl =
-    document.getElementById("year");
-
-if (yearEl) {
-
-    yearEl.textContent =
-        new Date().getFullYear();
-
-}
-
+}, { passive: true });
 
 window.addEventListener("load", () => {
 
-    document.body.classList.add("loaded");
+    updateNavbar();
 
-    console.log(
-        "CLEO Beverages Website Loaded Successfully"
-    );
+    updateActiveNavigation();
 
 });
+
+
+/* =====================================================
+   SCROLL REVEAL
+   Cards and headings fade up as they come into view.
+===================================================== */
+
+const revealGroups = [
+    ".section-header",
+    ".about-content",
+    ".stats",
+    ".product-intro",
+    ".size-grid",
+    ".steps",
+    ".why-grid",
+    ".b2b-grid",
+    ".private-card",
+    ".facility-grid",
+    ".dealership-content",
+    ".contact-grid"
+];
+
+const revealTargets = [];
+
+revealGroups.forEach(selector => {
+
+    document.querySelectorAll(selector).forEach(group => {
+
+        const isGrid =
+            group.matches(".stats, .size-grid, .steps, .why-grid, .b2b-grid, .facility-grid, .contact-grid, .product-intro");
+
+        // In grids, reveal each card with a small stagger
+        const items = isGrid
+            ? Array.from(group.children).filter(el => !el.matches(".steps-line"))
+            : [group];
+
+        items.forEach((item, index) => {
+
+            item.classList.add("reveal");
+
+            item.style.setProperty("--delay", `${(index % 6) * 0.08}s`);
+
+            revealTargets.push(item);
+
+        });
+
+    });
+
+});
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        });
+
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    revealTargets.forEach(el => observer.observe(el));
+
+} else {
+
+    revealTargets.forEach(el => el.classList.add("visible"));
+
+}
+
+
+/* =====================================================
+   PACK SIZE CARD TILT (desktop only)
+===================================================== */
+
+document.querySelectorAll(".size-card").forEach(card => {
+
+    card.addEventListener("mousemove", event => {
+
+        if (window.innerWidth <= 768 || prefersReducedMotion) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const rotateY = (((event.clientX - rect.left) / rect.width) - 0.5) * 6;
+        const rotateX = (((event.clientY - rect.top) / rect.height) - 0.5) * -6;
+
+        card.style.transform =
+            `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+
+    });
+
+    // Clear the inline style so the normal CSS (incl. hover) applies again
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+
+/* =====================================================
+   FOOTER YEAR
+===================================================== */
+
+const yearEl = document.getElementById("year");
+
+if (yearEl) {
+
+    yearEl.textContent = new Date().getFullYear();
+
+}
