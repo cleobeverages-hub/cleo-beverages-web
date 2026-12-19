@@ -1866,18 +1866,23 @@ section {
 
     height: 90px;
 
-    margin-bottom: -1px; /* hide sub-pixel seam under the wave */
+    /* shapes bleed past the box so no edge pixel is half-covered
+       (avoids hairline seams on scaled screens) */
+    overflow: visible;
 
-    background: white;   /* matches the Contact section above */
+}
+
+
+.footer-wave .wave-sky {
+
+    fill: white;   /* matches the Contact section above */
 
 }
 
 
 .footer-wave .wave-back {
 
-    fill: var(--secondary);
-
-    opacity: .35;
+    fill: #ADCFF7; /* light water blue, opaque */
 
 }
 
