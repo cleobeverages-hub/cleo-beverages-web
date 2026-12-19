@@ -3490,3 +3490,31 @@ section {
     background: linear-gradient(135deg, #EAF4FF, #D6EBFF);
     border-radius: 13px;
 }
+
+/* ---------- LARGER HEADER LOGO ---------- */
+
+.navbar {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.logo img {
+    height: 70px;
+    transition: height .3s ease;
+}
+
+/* shrinks slightly once the page is scrolled */
+.navbar.scrolled .logo img {
+    height: 58px;
+}
+
+@media (max-width: 768px) {
+
+    .logo img {
+        height: 56px;
+    }
+
+    .navbar.scrolled .logo img {
+        height: 48px;
+    }
+}
