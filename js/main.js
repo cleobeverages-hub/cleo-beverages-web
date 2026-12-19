@@ -332,6 +332,17 @@ function openWhatsApp() {
    PAGE LOADED
 ===================================================== */
 
+const yearEl =
+    document.getElementById("year");
+
+if (yearEl) {
+
+    yearEl.textContent =
+        new Date().getFullYear();
+
+}
+
+
 window.addEventListener("load", () => {
 
     document.body.classList.add("loaded");
