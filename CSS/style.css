@@ -1866,6 +1866,8 @@ section {
 
     height: 90px;
 
+    margin-bottom: -1px; /* hide sub-pixel seam under the wave */
+
     background: white;   /* matches the Contact section above */
 
 }
