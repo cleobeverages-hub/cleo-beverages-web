@@ -1,0 +1,50 @@
+name: Social test post
+
+# Manual test: posts one scheduled image several times, a few minutes apart.
+# These test posts are NOT recorded, so the real scheduled post still goes out on its date.
+# Delete the test posts manually afterwards.
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Post id from social/schedule.json"
+        default: "2027-01-01-new-year-2027"
+      count:
+        description: "How many times to post"
+        default: "3"
+      interval_minutes:
+        description: "Minutes between posts"
+        default: "10"
+      platforms:
+        description: "Where to post"
+        type: choice
+        options: [both, instagram, facebook]
+        default: both
+
+concurrency:
+  group: social-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check connected accounts
+        run: python3 scripts/social_post.py verify
+
+      - name: Post test images
+        run: >
+          python3 -u scripts/social_post.py test
+          --id "${{ inputs.post_id }}"
+          --count "${{ inputs.count }}"
+          --interval "${{ inputs.interval_minutes }}"
+          --platforms "${{ inputs.platforms }}"

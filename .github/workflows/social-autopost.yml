@@ -1,0 +1,49 @@
+name: Social auto-post
+
+# Runs every hour (at :17 India time) and publishes any post from social/schedule.json
+# whose date is today and whose time has passed. Each post goes out only once:
+# successful posts are recorded in social/posted.json.
+
+on:
+  schedule:
+    - cron: "47 * * * *"      # minute 47 UTC = minute 17 IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (show what would be posted, post nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish due posts
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+        run: python3 scripts/social_post.py run ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save posting log
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain social/posted.json)" ]; then
+            git config user.name "cleo-autopost"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add social/posted.json
+            git commit -m "Social: record published posts"
+            git pull --rebase
+            git push
+          fi
