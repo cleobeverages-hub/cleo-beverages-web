@@ -5,8 +5,10 @@ name: Social auto-post
 # successful posts are recorded in social/posted.json.
 
 on:
-  schedule:
-    - cron: "47 * * * *"      # minute 47 UTC = minute 17 IST
+  # Hourly timer switched off: posts are scheduled in Meta Business Suite.
+  # To use GitHub instead, add the secrets (see social/README.md) and restore:
+  # schedule:
+  #   - cron: "47 * * * *"      # minute 47 UTC = minute 17 IST
   workflow_dispatch:
     inputs:
       dry_run:
