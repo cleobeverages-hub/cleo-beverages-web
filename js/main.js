@@ -176,6 +176,7 @@ const revealGroups = [
     ".size-grid",
     ".steps",
     ".why-grid",
+    ".pillar-grid",
     ".b2b-grid",
     ".private-card",
     ".facility-grid",
@@ -190,7 +191,7 @@ revealGroups.forEach(selector => {
     document.querySelectorAll(selector).forEach(group => {
 
         const isGrid =
-            group.matches(".stats, .size-grid, .steps, .why-grid, .b2b-grid, .facility-grid, .contact-grid, .product-intro");
+            group.matches(".stats, .size-grid, .steps, .why-grid, .pillar-grid, .b2b-grid, .facility-grid, .contact-grid, .product-intro");
 
         // In grids, reveal each card with a small stagger
         const items = isGrid
