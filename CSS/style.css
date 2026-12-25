@@ -4006,3 +4006,176 @@ section {
         height: 280px;
     }
 }
+
+
+/* ---------- BRAND STORY ---------- */
+
+.story {
+    color: white;
+    background:
+        radial-gradient(circle at 80% 10%, rgba(67,185,255,.28), transparent 45%),
+        linear-gradient(160deg, #0C298F, var(--primary-dark) 70%);
+}
+
+.story .section-header h2 {
+    color: white;
+}
+
+.story .section-header span,
+.vision > span {
+    color: var(--accent);
+}
+
+.story-grid,
+.planet-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.story-card {
+    padding: 36px 30px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 26px;
+}
+
+.story-icon,
+.planet-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    border-radius: 17px;
+}
+
+.story-green .story-icon,
+.planet-icon {
+    background: linear-gradient(135deg, #2fd3bd, #00897b);
+}
+
+.story-icon svg,
+.planet-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.story-card h3 {
+    margin-top: 22px;
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+.story-card strong {
+    display: block;
+    margin-top: 6px;
+    color: #9fdcff;
+    font-size: 1.05rem;
+}
+
+.story-green strong {
+    color: #8ff0e0;
+}
+
+.story-card p {
+    margin-top: 14px;
+    color: rgba(255,255,255,.82);
+    line-height: 1.75;
+}
+
+.story-card em {
+    color: white;
+    font-weight: 600;
+}
+
+.vision {
+    max-width: 860px;
+    margin: 70px auto 0;
+    text-align: center;
+}
+
+.vision > span {
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.vision p {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: rgba(255,255,255,.82);
+    line-height: 1.8;
+}
+
+.vision .vision-line {
+    max-width: none;
+    color: white;
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -.5px;
+    line-height: 1.25;
+}
+
+
+/* ---------- RECYCLING ---------- */
+
+.planet {
+    background: linear-gradient(180deg, #ECFBF7, #D9F5EE);
+}
+
+.planet .section-header span {
+    color: #00796b;
+}
+
+.planet .section-header h2,
+.planet-card h3 {
+    color: #00473f;
+}
+
+.planet-card {
+    padding: 34px 30px;
+    background: white;
+    border-radius: 26px;
+    box-shadow: 0 15px 45px rgba(0,71,63,.09);
+}
+
+.planet-card h3 {
+    margin-top: 20px;
+    font-size: 1.35rem;
+}
+
+.planet-card p {
+    margin-top: 10px;
+    color: #4b6661;
+    line-height: 1.75;
+}
+
+.planet-note {
+    margin: 40px auto 0;
+    color: #00594f;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .story-grid,
+    .planet-grid {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+    }
+
+    .vision {
+        margin-top: 50px;
+    }
+}
